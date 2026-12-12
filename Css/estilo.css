@@ -1,0 +1,1177 @@
+/* =========================================================
+   BYD - CSS RESPONSIVO, MOBILE FIRST
+   Base  = celular (1 coluna)
+   Depois só ADICIONAMOS regras com min-width:
+     600px  -> celular grande (ofertas e campos em 2 colunas)
+     768px  -> tablet
+     1024px -> desktop (layout original de 1440px)
+     1280px -> desktop grande
+   ========================================================= */
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+* {
+    font-family: "Montserrat", Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+[hidden] { display: none !important; }
+
+body {
+    background: #E3E3E3;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    background: #E3E3E3;
+}
+
+/* Foco visível para navegação por teclado */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #4DB3FF;
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+header {
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+}
+
+/* faixa preta do topo */
+#topo {
+    background-color: #000;
+    height: 40px;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 18px;
+}
+
+#busca img {
+    display: block;
+    width: 20px;
+    height: 20px;
+}
+
+#divisor {
+    width: 5px;
+    height: 20px;
+    background-color: #fff;
+}
+
+#global {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+#global img {
+    width: 18px;
+    height: 18px;
+}
+
+/* faixa cinza com logo e menu (mobile: logo + hambúrguer) */
+#menu {
+    background-color: #222;
+    min-height: 72px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#logo {
+    display: flex;
+    align-items: center;
+}
+
+#logo img {
+    height: 26px;
+    width: auto;
+}
+
+/* Botão hambúrguer */
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    background: none;
+    border: 1px solid #555;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: #fff;
+    border-radius: 2px;
+    transition: transform .25s, opacity .25s;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* Lista do menu: escondida no mobile até abrir (.aberto é colocado pelo JS) */
+header ul {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 8px;
+}
+
+header ul li {
+    list-style: none;
+}
+
+header ul li a {
+    display: block;
+    padding: 14px 0 8px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: normal;
+    border-bottom: #222 solid 3px;
+}
+
+header ul li a.ativo,
+header ul li a:hover {
+    border-bottom-color: #fff;
+}
+
+#menu.aberto ul {
+    display: flex;
+}
+
+/* =========================================================
+   BANNER (mobile: imagem na largura toda, botão por cima)
+   ========================================================= */
+#banner {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #000;
+}
+
+#banner-imagem {
+    width: 100%;
+    height: auto;
+}
+
+#banner-texto {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+}
+
+#banner-texto a {
+    display: inline-block;
+    padding: 8px 16px;
+    color: #FFF;
+    border: 2px solid #FFF;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+#banner-texto a:hover {
+    background-color: rgba(255, 255, 255, .2);
+}
+
+.seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.seta img {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.50));
+}
+
+#seta-esquerda { left: 8px; }
+#seta-direita  { right: 8px; }
+
+/* =========================================================
+   O QUE É NEV
+   ========================================================= */
+#nev {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #E3E3E3;
+    padding: 32px 16px 0;
+    text-align: center;
+}
+
+#nev h2 {
+    color: #000;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: normal;
+}
+
+#nev h3 {
+    color: #000;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: normal;
+    margin-top: 6px;
+}
+
+#nev-texto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 1320px;
+    margin-top: 10px;
+    padding: 10px 0 20px;
+}
+
+#nev-texto p {
+    color: #000;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: left;           /* texto longo centralizado cansa no celular */
+}
+
+#nev-texto h3 {
+    margin-top: 24px;
+    margin-bottom: 10px;
+}
+
+/* =========================================================
+   BENEFÍCIOS (mobile: 1 coluna, título/texto sempre antes da foto)
+   ========================================================= */
+#beneficios {
+    background-color: #E3E3E3;
+    padding: 16px 16px 24px;
+}
+
+#lista-beneficios {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+/* No HTML, os itens 3 e 7 são fotos e vêm antes do texto.
+   No celular trocamos a ordem para o texto vir primeiro. */
+#lista-beneficios > :nth-child(1) { order: 1; }
+#lista-beneficios > :nth-child(2) { order: 2; }
+#lista-beneficios > :nth-child(3) { order: 4; }
+#lista-beneficios > :nth-child(4) { order: 3; }
+#lista-beneficios > :nth-child(5) { order: 5; }
+#lista-beneficios > :nth-child(6) { order: 6; }
+#lista-beneficios > :nth-child(7) { order: 8; }
+#lista-beneficios > :nth-child(8) { order: 7; }
+
+#lista-beneficios img {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+#lista-beneficios .texto {
+    padding: 8px 4px;
+    text-align: center;
+}
+
+#lista-beneficios .texto h4 {
+    color: #000;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: normal;
+    margin-bottom: 10px;
+}
+
+#lista-beneficios .texto p {
+    color: #000;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   OFERTAS (mobile: banner, título e cards empilhados)
+   ========================================================= */
+#ofertas-topo {
+    display: flex;
+    flex-direction: column;
+    background-color: #C0D7E4;
+}
+
+#ofertas-topo img {
+    width: 100%;
+    height: auto;
+}
+
+#ofertas-topo h2 {
+    padding: 20px 16px 0;
+    color: #000;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: normal;
+}
+
+#cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 20px 16px 32px;
+    background-color: #C0D7E4;
+}
+
+#cards article {
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 18px;
+}
+
+#cards article img {
+    display: block;
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+#cards article h4 {
+    color: #000;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: normal;
+}
+
+#cards article p.tag {
+    font-size: 14px;
+    font-weight: 400;
+    color: #333;
+    margin-bottom: 16px;
+}
+
+#cards article .preco {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 12px;
+}
+
+#cards article .preco span {
+    font-size: 12px;
+    font-weight: 500;
+    color: #333;
+}
+
+#cards article p.de {
+    color: #000;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: normal;
+}
+
+#cards article p.por {
+    font-size: 17px;
+    font-weight: 700;
+    color: #000;
+}
+
+/* botão sempre no fim do card */
+#cards article a {
+    margin: auto auto 0 auto;
+    display: block;
+    width: 100%;
+    padding: 12px 0;
+    text-align: center;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: normal;
+    color: #000;
+    background-color: #fff;
+    border: 2px solid #005F8E;
+    border-radius: 1px;
+}
+
+#cards article a:hover {
+    background-color: #0B5E8E;
+    color: #fff;
+}
+
+/* =========================================================
+   TEST DRIVE + FOOTER (mobile: tudo empilhado)
+   ========================================================= */
+#rodape-fundo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    background-color: #111;
+    padding: 32px 16px 24px;
+    overflow: hidden;
+}
+
+/* imagem de fundo atrás de tudo */
+#testdrive-fundo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+/* véu escuro: garante leitura do formulário sobre a foto no celular */
+#rodape-fundo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .6);
+    z-index: 0;
+}
+
+#testdrive,
+#footer {
+    position: relative;
+    z-index: 1;
+}
+
+#testdrive {
+    width: 100%;
+}
+
+#testdrive form {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    column-gap: 30px;
+    row-gap: 20px;
+}
+
+#testdrive form h2 {
+    width: 100%;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* mobile: todos os campos ocupam a linha inteira */
+#testdrive form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#testdrive form input,
+#testdrive form select {
+    height: 44px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.88);
+    color: #333;
+    font-size: 16px;            /* 16px evita zoom automático no iOS */
+}
+
+#testdrive form input::placeholder {
+    color: #999;
+    font-size: 14px;
+}
+
+#testdrive form select {
+    color: #999;                /* "Selecione um Modelo" em cinza... */
+}
+
+#testdrive form select:valid {
+    color: #333;                /* ...e escuro depois de escolher */
+}
+
+#testdrive form input.invalido,
+#testdrive form select.invalido {
+    box-shadow: 0 0 0 2px #FF6B6B;
+}
+
+#testdrive form .erro {
+    color: #FFB4B4;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#testdrive form .erro:empty {
+    display: none;
+}
+
+#testdrive form button {
+    width: 100%;
+    height: 48px;
+    padding: 0 24px;
+    border: 2px solid #fff;
+    border-radius: 2px;
+    background-color: #005F8E;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#testdrive form button:hover {
+    background-color: #004A70;
+}
+
+#form-status {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, .65);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+#form-status.sucesso { color: #8BE3A0; }
+
+#form-status:empty { display: none; }
+
+#footer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#footer p {
+    color: #FFF;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* =========================================================
+   >= 600px  (celular grande)
+   ========================================================= */
+@media (min-width: 600px) {
+    #cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #testdrive form label.campo-2 {
+        width: calc(50% - 15px);
+    }
+}
+
+/* =========================================================
+   >= 768px  (tablet)
+   ========================================================= */
+@media (min-width: 768px) {
+    #topo { padding: 0 38px; }
+    #menu { padding: 12px 38px; }
+
+    /* Banner: botão na posição do layout original (40% / 82%) */
+    #banner-texto {
+        left: 40%;
+        top: 82%;
+        bottom: auto;
+        transform: none;
+    }
+    #banner-texto a {
+        padding: 12px 22px;
+        font-size: 14px;
+    }
+    .seta {
+        top: 44%;
+        width: 56px;
+        height: 56px;
+    }
+    #seta-esquerda { left: 16px; }
+    #seta-direita  { right: 16px; }
+
+    #nev { padding: 40px 32px 0; }
+    #nev h2 { font-size: 32px; }
+    #nev h3 { font-size: 24px; }
+    #nev-texto p { font-size: 16px; text-align: center; }
+
+    /* Benefícios: 2 colunas, na ordem original do HTML */
+    #beneficios { padding: 20px 24px 30px; }
+    #lista-beneficios {
+        grid-template-columns: 652fr 702fr;
+        gap: 16px 20px;
+        align-items: center;
+    }
+    #lista-beneficios > :nth-child(n) { order: 0; }
+    #lista-beneficios img { height: 240px; }
+    #lista-beneficios .texto { padding: 12px 20px; }
+    #lista-beneficios .texto h4 { font-size: 24px; }
+    #lista-beneficios .texto p { font-size: 16px; }
+
+    /* Ofertas: título por cima da imagem */
+    #ofertas-topo {
+        position: relative;
+        display: block;
+        background: none;
+    }
+    #ofertas-topo h2 {
+        position: absolute;
+        top: 10px;
+        left: 5%;
+        padding: 0;
+        font-size: 28px;
+    }
+    #cards { padding: 30px 32px 40px; }
+
+    /* Test drive */
+    #rodape-fundo { padding: 40px 40px 32px; }
+    #testdrive form h2 { font-size: 20px; }
+    #testdrive form label.campo-3 { width: calc(33.333% - 20px); }
+    #testdrive form input,
+    #testdrive form select { font-size: 14px; }
+    #testdrive form button { width: auto; min-width: 240px; }
+    #footer p { font-size: 14px; }
+}
+
+/* =========================================================
+   >= 1024px  (desktop: volta ao layout original)
+   ========================================================= */
+@media (min-width: 1024px) {
+    #menu {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        height: 72px;
+        padding: 0 38px;
+    }
+
+    #logo { margin-right: clamp(24px, 4vw, 60px); }
+
+    .menu-toggle { display: none; }
+
+    header ul {
+        display: flex;
+        flex-direction: row;
+        width: auto;
+        margin-top: 0;
+        gap: clamp(20px, 2.4vw, 44px);
+    }
+
+    header ul li a {
+        height: 31px;
+        padding: 0;
+        font-size: 14px;
+    }
+
+    #banner-texto a {
+        padding: 15px 25px;
+        font-size: 16px;
+    }
+    .seta {
+        width: 73px;
+        height: 73px;
+    }
+    #seta-esquerda { left: 20px; }
+    #seta-direita  { right: 20px; }
+
+    #nev { padding: 40px 60px 0; }
+    #nev h2 { font-size: 40px; }
+    #nev h3 { font-size: 32px; }
+
+    #beneficios { padding: 20px 33px 30px; }
+    #lista-beneficios img { height: 300px; }
+    #lista-beneficios .texto h4 { font-size: 28px; }
+
+    #ofertas-topo h2 {
+        left: 50px;
+        font-size: 40px;
+    }
+    #cards {
+        grid-template-columns: repeat(4, 1fr);
+        padding: 40px 60px 50px 50px;
+    }
+
+    /* Test drive à esquerda, rodapé à direita sobre a foto */
+    #rodape-fundo {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 40px clamp(24px, 6.5vw, 94px) 45px;
+    }
+    #rodape-fundo::after { display: none; }
+
+    #testdrive {
+        flex: 1 1 auto;
+        max-width: 946px;
+    }
+    #testdrive form { row-gap: 32px; }
+    #testdrive form h2 { margin-bottom: -8px; }
+
+    #footer {
+        flex: 0 0 312px;
+        width: 312px;
+        align-self: flex-end;
+        gap: 18px;
+        padding: 268px 10px 1px;
+        position: relative;
+        left: 23px;
+    }
+    #footer p { font-size: 16px; }
+}
+
+/* =========================================================
+   >= 1280px  (desktop grande)
+   ========================================================= */
+@media (min-width: 1280px) {
+    header ul li a { font-size: 16px; }
+
+    #cards article h4 { font-size: 24px; }
+    #cards article a { width: 68%; }
+}
+
+
+
+
+/* ---------- Banner: bolinhas do slideshow (criadas pelo JS) ---------- */
+.banner-pontos {
+    position: absolute;
+    left: 50%;
+    top: 10px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 2;
+}
+
+.banner-pontos button {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+}
+
+.banner-pontos button[aria-current="true"] {
+    background: #fff;
+}
+
+#banner-imagem {
+    transition: opacity .35s;
+}
+
+#banner-imagem.trocando {
+    opacity: 0;
+}
+
+/* ---------- Configurador (seção) ---------- */
+#configurador {
+    background-color: #E3E3E3;
+    padding: 32px 16px 40px;
+    text-align: center;
+}
+
+#configurador h2 {
+    color: #000;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.configurador-sub {
+    margin: 6px 0 20px;
+    color: #333;
+    font-size: 15px;
+}
+
+.carro-abrir {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0;
+    background: #fff;
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: zoom-in;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.carro-abrir:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .25);
+}
+
+.carro-abrir img {
+    width: 100%;
+    height: auto;
+}
+
+.carro-abrir-dica {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 8px 14px;
+    background: rgba(0, 0, 0, .7);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 20px;
+}
+
+/* ---------- Modal ---------- */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: rgba(0, 0, 0, .85);
+    overflow-y: auto;
+    animation: modal-fade .25s;
+}
+
+@keyframes modal-fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .modal { animation: none; }
+}
+
+.modal-conteudo {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 20px 16px 24px;
+    background: #fff;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.modal-conteudo h3 {
+    margin-bottom: 12px;
+    padding-right: 40px;
+    color: #000;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.modal-fechar {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: none;
+    color: #000;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-fechar:hover { color: #005F8E; }
+
+.modal-palco {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.modal-palco img {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;    
+    object-fit: cover;       
+    background: #C4C4C4;      
+    border-radius: 8px;
+    transition: opacity .25s;
+}
+
+.modal-palco img.trocando { opacity: 0; }
+
+/* imagem que não carregou: mostra o texto alternativo centralizado */
+.modal-palco img.sem-imagem,
+.carro-abrir img.sem-imagem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    color: #666;
+    font-size: 14px;
+}
+
+.modal-seta {
+    width: 36px;
+    height: 56px;
+    flex: 0 0 auto;
+    background: #E3E3E3;
+    border: none;
+    border-radius: 8px;
+    color: #000;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.modal-seta:hover { background: #C0D7E4; }
+
+.modal-legenda {
+    margin: 12px 0 16px;
+    color: #000;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.modal-abas {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.aba {
+    padding: 10px 16px;
+    background: #fff;
+    border: 2px solid #005F8E;
+    border-radius: 1px;
+    color: #000;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.aba[aria-selected="true"],
+.aba:hover {
+    background: #005F8E;
+    color: #fff;
+}
+
+.modal-opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* bolinha de cor */
+.opcao-cor {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px #999;
+    cursor: pointer;
+}
+
+.opcao-cor[aria-pressed="true"] {
+    box-shadow: 0 0 0 3px #005F8E;
+}
+
+/* miniatura (interior e rodas) */
+.opcao-miniatura {
+    width: 88px;
+    padding: 0;
+    background: #fff;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.opcao-miniatura img {
+    width: 100%;
+    height: 56px;
+    object-fit: cover;
+}
+
+.opcao-miniatura span {
+    display: block;
+    padding: 4px 2px;
+    color: #000;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.opcao-miniatura[aria-pressed="true"] {
+    border-color: #005F8E;
+}
+
+/* trava a rolagem da página com o modal aberto */
+body.modal-aberto { overflow: hidden; }
+
+/* ---------- Form: selects desabilitados e foco ---------- */
+#testdrive form select:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* ---------- >= 768px ---------- */
+@media (min-width: 768px) {
+    #configurador { padding: 40px 32px 50px; }
+    #configurador h2 { font-size: 30px; }
+
+    .modal { padding: 24px; }
+    .modal-conteudo { padding: 28px 28px 32px; }
+    .modal-conteudo h3 { font-size: 24px; }
+    .modal-seta { width: 48px; height: 72px; font-size: 22px; }
+    .opcao-miniatura { width: 120px; }
+    .opcao-miniatura img { height: 72px; }
+    .opcao-miniatura span { font-size: 12px; }
+    .banner-pontos { top: 14px; }
+}
+
+/* ---------- >= 1024px ---------- */
+@media (min-width: 1024px) {
+    #configurador h2 { font-size: 40px; }
+    .banner-pontos { top: auto; bottom: 18px; }
+    .banner-pontos button { width: 14px; height: 14px; }
+}
+
+/* ===== Configurador: visual mais próximo do site original ===== */
+
+/* Abas: barra única com borda fina */
+.modal-abas {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0;
+    width: 100%;
+    margin: 20px 0 18px;
+    border: 1px solid #222;
+}
+
+.aba {
+    flex: 1;
+    padding: 14px 8px;
+    border: none;
+    border-radius: 0;
+    background: #fff;
+    color: #000;
+    font-size: 15px;
+    font-weight: 500;
+    transition: background-color .2s, color .2s;
+}
+
+.aba[aria-selected="true"] {
+    background: #222;
+    color: #fff;
+}
+
+.aba:hover:not([aria-selected="true"]) {
+    background: #eee;
+    color: #000;
+}
+
+/* Nome da opção: discreto, como no original */
+.modal-legenda {
+    margin: 16px 0 0;
+    color: #333;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+/* Bolinhas de cor: brilho + anel na selecionada */
+.modal-opcoes {
+    gap: 36px;
+    margin-top: 16px;
+}
+
+.opcao-cor {
+    width: 40px;
+    height: 40px;
+    border: none;
+    box-shadow: inset 0 -3px 6px rgba(0, 0, 0, .25);
+    background-image: radial-gradient(circle at 35% 30%,
+                      rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 60%);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.opcao-cor:hover {
+    transform: scale(1.08);
+}
+
+.opcao-cor[aria-pressed="true"] {
+    box-shadow: 0 0 0 3px #fff, 0 0 0 5px #777;
+}
+
+/* Miniaturas (interior e rodas) seguem o mesmo estilo de seleção */
+.opcao-miniatura {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.opcao-miniatura[aria-pressed="true"] {
+    border-color: #222;
+    box-shadow: 0 0 0 2px #222;
+}
+
+@media (min-width: 768px) {
+    .aba { padding: 16px 8px; font-size: 16px; }
+    .opcao-cor { width: 44px; height: 44px; }
+}
