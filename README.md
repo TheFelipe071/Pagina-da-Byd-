@@ -1,2 +1,2 @@
 # Pagina-da-Byd-
-Pagina da Byd feito do zero 
+Pagina refeita da Byd com responsividade,atividade avaliativa da materia de frontend. 
